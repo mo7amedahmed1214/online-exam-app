@@ -93,7 +93,11 @@ export function AppSidebar() {
           {/* log out */}
           <li className="ps-1">
             <Link
-              onClick={() => signOut({ callbackUrl: (window.location.href = "/auth/signin") })}
+              onClick={() =>
+                signOut({
+                  callbackUrl: "/auth/signin",
+                })
+              }
               href={`${Routes.AUTH}/${Pages.LOGIN}`}
               className={`p-2 text-md md:text-xl font-poppins rounded-lg font-semibold text-textColor ${pathName === `${Routes.AUTH}/${Pages.LOGIN}` ? "bg-main !text-white " : ""}`}
             >
