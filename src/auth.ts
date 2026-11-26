@@ -4,6 +4,11 @@ import { JSON_HEADER } from "./lib/constants/api.constant";
 import { cookiesName } from "./lib/constants/cookies.constant";
 
 export const authOption: NextAuthOptions = {
+  secret: process.env.NEXTAUTH_SECRET,
+
+  session: {
+    strategy: "jwt",
+  },
   pages: {
     signIn: "/signin",
   },

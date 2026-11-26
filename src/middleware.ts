@@ -21,26 +21,31 @@ const authPages = new Set<string>([
 export default async function middleware(req: NextRequest) {
   const hasSessionCookie = req.cookies.has(cookiesName);
 
-  const token = await getToken({
-    req,
-    secret: process.env.NEXTAUTH_SECRET,
-    cookieName: cookiesName,
-  });
+  try {
+    const token = await getToken({
+      req,
+      secret: process.env.NEXTAUTH_SECRET,
+      cookieName: cookiesName,
+    });
 
-  console.log("Has Session Cookie:", hasSessionCookie);
-  console.log("Is Authenticated:", !!token);
+    console.log("Has Session Cookie:", hasSessionCookie);
+    console.log("Is Authenticated:", !!token);
 
-  if (protectedPages.has(req.nextUrl.pathname)) {
-    if (token) return NextResponse.next();
+    if (protectedPages.has(req.nextUrl.pathname)) {
+      if (token) return NextResponse.next();
 
-    return NextResponse.redirect(new URL(`${Routes.AUTH}/${Pages.LOGIN}`, req.nextUrl.origin));
+      return NextResponse.redirect(new URL(`${Routes.AUTH}/${Pages.LOGIN}`, req.nextUrl.origin));
+    }
+
+    if (authPages.has(req.nextUrl.pathname) && token) {
+      return NextResponse.redirect(new URL("/", req.nextUrl.origin));
+    }
+
+    return NextResponse.next();
+  } catch (error) {
+    console.error("JWT Decode Error:", error);
+    return NextResponse.next();
   }
-
-  if (authPages.has(req.nextUrl.pathname) && token) {
-    return NextResponse.redirect(new URL("/", req.nextUrl.origin));
-  }
-
-  return NextResponse.next();
 }
 
 export const config = {
