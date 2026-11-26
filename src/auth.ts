@@ -33,7 +33,6 @@ export const authOption: NextAuthOptions = {
         if ("code" in payload) {
           throw new Error(payload.message);
         }
-        console.log(payload);
 
         return {
           id: payload.user._id,
