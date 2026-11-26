@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { userContext } from "@/context/user.context";
 import { Routes } from "@/lib/constants/emuns.constant";
-import { useSession } from "next-auth/react";
+
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useContext } from "react";
 const im =
