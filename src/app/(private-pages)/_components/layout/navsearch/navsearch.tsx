@@ -57,8 +57,8 @@ export default function NavSearch() {
       />
 
       {/*add diploma if admin  */}
-      {data?.user.role === "admin" && pathName === "/admin" && <AddDeploma />}
-      {data?.user.role === "admin" && pathName === `${Routes.SELECT_QIUZ}/${id}` && <AddQuize />}
+      {pathName === "/admin" && <AddDeploma />}
+      {pathName === `${Routes.SELECT_QIUZ}/${id}` && <AddQuize />}
 
       {/* profile photo */}
       <Avatar className="h-full w-14">

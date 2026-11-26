@@ -5,20 +5,24 @@ import toast from "react-hot-toast";
 
 export default function useLogin() {
   // mutation
-  const { isPending, error,  mutate } = useMutation({
+  const { isPending, error, mutate } = useMutation({
     // login fun
-    mutationFn: async (loginFieldes: loginFieldes) => {
-      const toastId = toast.loading("loading");
+    mutationFn: async (loginFields: loginFieldes) => {
+      const toastId = toast.loading("Loading");
+
       try {
         const response = await signIn("credentials", {
           redirect: false,
-          email: loginFieldes.email,
-          password: loginFieldes.password,
+          callbackUrl: "/",
+          email: loginFields.email,
+          password: loginFields.password,
         });
 
-        if (response?.error) throw new Error(response.error);
+        if (!response?.ok) {
+          throw new Error(response?.error || "Login failed");
+        }
 
-        if (response?.ok) return response;
+        return response;
       } finally {
         toast.dismiss(toastId);
       }
@@ -30,7 +34,6 @@ export default function useLogin() {
         window.location.href = "/";
       }, 1000);
       console.log(data?.url);
-      
     },
 
     onError(error) {

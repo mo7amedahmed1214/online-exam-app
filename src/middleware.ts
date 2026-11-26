@@ -1,15 +1,16 @@
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 import { Pages, Routes } from "./lib/constants/emuns.constant";
+import { cookiesName } from "./lib/constants/cookies.constant";
 
-const potectedPages = new Set([
-  `${Routes.QUIZ_HISTORY}`,
-  `${Routes.ROOT}`,
-  `${Routes.SELECT_QIUZ}`,
-  `${Routes.ADMIN}`,
+const protectedPages = new Set<string>([
+  Routes.QUIZ_HISTORY,
+  Routes.ROOT,
+  Routes.SELECT_QIUZ,
+  Routes.ADMIN,
 ]);
 
-const authPages = new Set([
+const authPages = new Set<string>([
   `${Routes.AUTH}/${Pages.FORGOT_PASSWORD}`,
   `${Routes.AUTH}/${Pages.LOGIN}`,
   `${Routes.AUTH}/${Pages.REGISTER}`,
@@ -18,35 +19,25 @@ const authPages = new Set([
 ]);
 
 export default async function middleware(req: NextRequest) {
-  const token = await getToken({ req });
-  console.log(token?.token);
+  const token = await getToken({
+    req,
+    secret: process.env.NEXTAUTH_SECRET,
+    cookieName: cookiesName,
+  });
 
-  if (potectedPages.has(req.nextUrl.pathname)) {
+  if (protectedPages.has(req.nextUrl.pathname)) {
     if (token) return NextResponse.next();
 
-    const redirect = new URL(`${Routes.AUTH}/${Pages.LOGIN}`, req.nextUrl.origin);
-    return NextResponse.redirect(redirect);
+    return NextResponse.redirect(new URL(`${Routes.AUTH}/${Pages.LOGIN}`, req.nextUrl.origin));
   }
 
-  if (authPages.has(req.nextUrl.pathname)) {
-    if (token) {
-      const redirect = new URL("/", req.nextUrl.origin);
-      return NextResponse.redirect(redirect);
-    } else {
-      return NextResponse.next();
-    }
+  if (authPages.has(req.nextUrl.pathname) && token) {
+    return NextResponse.redirect(new URL("/", req.nextUrl.origin));
   }
+
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
-    "/((?!api|_next/static|_next/image|favicon.ico).*)",
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 };

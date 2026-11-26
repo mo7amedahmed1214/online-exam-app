@@ -17,7 +17,7 @@ export function AppSidebar() {
   const pathName = usePathname();
 
   // seations
-  const { data} = useSession();
+  const { data } = useSession();
 
   return (
     <Sidebar className=" h-fit lg:w-fit   ms-8 border-none">
@@ -76,19 +76,17 @@ export function AppSidebar() {
             {!data ? (
               <Skeleton className="h-10 w-full rounded-lg" />
             ) : (
-              data.user.role === "admin" && (
-                <li>
-                  <Link
-                    href={`${Routes.ADMIN}`}
-                    className={`p-2 text-md md:text-xl font-poppins rounded-lg font-semibold text-textColor ${pathName === `${Routes.ADMIN}` ? "bg-main !text-white " : ""}`}
-                  >
-                    <MdSpaceDashboard
-                      className={`inline-block w-7 h-6 mr-8 text-main  ${pathName === `${Routes.ADMIN}` ? "bg-main !text-white " : ""}`}
-                    />
-                    Admin
-                  </Link>
-                </li>
-              )
+              <li>
+                <Link
+                  href={`${Routes.ADMIN}`}
+                  className={`p-2 text-md md:text-xl font-poppins rounded-lg font-semibold text-textColor ${pathName === `${Routes.ADMIN}` ? "bg-main !text-white " : ""}`}
+                >
+                  <MdSpaceDashboard
+                    className={`inline-block w-7 h-6 mr-8 text-main  ${pathName === `${Routes.ADMIN}` ? "bg-main !text-white " : ""}`}
+                  />
+                  Admin
+                </Link>
+              </li>
             )}
           </ul>
 
