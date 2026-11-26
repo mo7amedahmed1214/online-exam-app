@@ -19,17 +19,27 @@ const authPages = new Set<string>([
 ]);
 
 export default async function middleware(req: NextRequest) {
-  const hasSessionCookie = req.cookies.has(cookiesName);
+  const secret = process.env.NEXTAUTH_SECRET;
 
   try {
+    const rawToken = await getToken({
+      req,
+      secret,
+      cookieName: cookiesName,
+      raw: true,
+    });
+
     const token = await getToken({
       req,
-      secret: process.env.NEXTAUTH_SECRET,
+      secret,
       cookieName: cookiesName,
     });
 
-    console.log("Has Session Cookie:", hasSessionCookie);
-    console.log("Is Authenticated:", !!token);
+    console.log("Has Session Cookie:", req.cookies.has(cookiesName));
+
+    console.log("Secret Configured:", !!secret);
+    console.log("Raw Token Exists:", !!rawToken);
+    console.log("Decoded Token Exists:", !!token);
 
     if (protectedPages.has(req.nextUrl.pathname)) {
       if (token) return NextResponse.next();
@@ -44,6 +54,7 @@ export default async function middleware(req: NextRequest) {
     return NextResponse.next();
   } catch (error) {
     console.error("JWT Decode Error:", error);
+
     return NextResponse.next();
   }
 }
