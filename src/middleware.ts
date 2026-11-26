@@ -24,7 +24,8 @@ export default async function middleware(req: NextRequest) {
     secret: process.env.NEXTAUTH_SECRET,
     cookieName: cookiesName,
   });
-
+  console.log("Is Authenticated:", !!token);
+  console.log("Token User:", token?.user);
   if (protectedPages.has(req.nextUrl.pathname)) {
     if (token) return NextResponse.next();
 
