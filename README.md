@@ -4,7 +4,7 @@ A web-based online examination platform built with **Next.js** and **TypeScript*
 
 ## Live Demo
 
-[Open the Live Application](https://onlineexamapp.vercel.app/)
+[Open the Live Application](online-exam-app-arau.vercel.app/)
 
 ## GitHub Repository
 
