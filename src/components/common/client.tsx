@@ -20,7 +20,7 @@ export default function Client({ params }: ClientProps) {
   // effect
   useEffect(() => {
     setId(params!.subjectId);
-  }, [setId]);
+  }, [params, setId]);
 
   return <></>;
 }

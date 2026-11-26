@@ -48,7 +48,7 @@ export default function QuizeTitle({ quistions, step, onTimerEnd }: QuizeTitlePr
       // clear intervel
       window.clearInterval(timerId);
     };
-  }, [, isTimeFinished]);
+  }, [onTimerEnd, isTimeFinished]);
 
   return (
     <div className="w-full space-y-8">

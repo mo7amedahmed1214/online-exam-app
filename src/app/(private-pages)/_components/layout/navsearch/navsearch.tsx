@@ -19,9 +19,6 @@ export default function NavSearch() {
   }
   const { id } = context;
 
-  // sesstion
-  const { data } = useSession();
-
   // hooks
   const pathName = usePathname();
 
